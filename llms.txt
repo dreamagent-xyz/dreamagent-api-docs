@@ -1,0 +1,10 @@
+# DreamAgent
+
+DreamAgent helps people build software with AI agents and provides an OpenAI-compatible API using each user's connected AI accounts.
+
+## Documentation
+- [API guide](https://dreamagent.xyz/api-docs): Human-readable setup, examples, and reference.
+- [API guide in Markdown](https://dreamagent.xyz/api-docs.md): Plain-text instructions for coding assistants.
+- [OpenAPI description](https://dreamagent.xyz/openapi.json): Machine-readable endpoint schemas.
+- [DreamAgent overview JSON](https://dreamagent.xyz/dreamagent-info.json): Machine-readable product overview and official links.
+- [API account settings](https://dreamagent.xyz/account/api): Create and revoke personal API tokens after signing in.
