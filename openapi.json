@@ -1,0 +1,26 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "DreamAgent API", "version": "1.0.0", "description": "OpenAI-compatible chat completions using the user's connected AI accounts. Create a personal token at https://dreamagent.xyz/account/api."},
+  "servers": [{"url": "https://dreamagent.xyz/api/v1"}],
+  "security": [{"bearerAuth": []}],
+  "paths": {
+    "/models": {"get": {"summary": "List models available to this account", "operationId": "listModels", "responses": {"200": {"description": "Available models", "content": {"application/json": {"schema": {"type": "object", "properties": {"object": {"const": "list"}, "data": {"type": "array", "items": {"$ref": "#/components/schemas/Model"}}}}}}}, "401": {"$ref": "#/components/responses/Unauthorized"}, "429": {"$ref": "#/components/responses/RateLimit"}}}},
+    "/chat/completions": {"post": {"summary": "Create a chat completion", "operationId": "createChatCompletion", "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ChatRequest"}}}}, "responses": {"200": {"description": "Chat completion JSON, or text/event-stream when stream is true", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ChatResponse"}}, "text/event-stream": {"schema": {"type": "string"}}}}, "400": {"$ref": "#/components/responses/BadRequest"}, "401": {"$ref": "#/components/responses/Unauthorized"}, "429": {"$ref": "#/components/responses/RateLimit"}, "502": {"$ref": "#/components/responses/ProviderError"}, "504": {"$ref": "#/components/responses/ProviderError"}}}}
+  },
+  "components": {
+    "securitySchemes": {"bearerAuth": {"type": "http", "scheme": "bearer", "description": "Personal token created in DreamAgent Account → API. Keep it on your server."}},
+    "schemas": {
+      "Model": {"type": "object", "properties": {"id": {"type": "string"}, "object": {"const": "model"}, "created": {"type": "integer"}, "owned_by": {"type": "string"}}},
+      "Message": {"type": "object", "required": ["role", "content"], "properties": {"role": {"type": "string", "enum": ["system", "developer", "user", "assistant"]}, "content": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "object"}}]}}},
+      "ChatRequest": {"type": "object", "required": ["model", "messages"], "properties": {"model": {"type": "string", "description": "Use an id from GET /models"}, "messages": {"type": "array", "minItems": 1, "maxItems": 500, "items": {"$ref": "#/components/schemas/Message"}}, "stream": {"type": "boolean", "default": false}, "reasoning_effort": {"type": "string", "enum": ["low", "medium", "high", "xhigh"]}}},
+      "ChatResponse": {"type": "object", "properties": {"id": {"type": "string"}, "object": {"const": "chat.completion"}, "created": {"type": "integer"}, "model": {"type": "string"}, "choices": {"type": "array", "items": {"type": "object"}}, "usage": {"type": "object"}}},
+      "Error": {"type": "object", "properties": {"error": {"type": "object", "properties": {"message": {"type": "string"}, "type": {"type": "string"}, "code": {"type": "integer"}}}}}
+    },
+    "responses": {
+      "Unauthorized": {"description": "Missing or invalid token", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "BadRequest": {"description": "Invalid request", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "RateLimit": {"description": "30 requests per minute per token", "headers": {"Retry-After": {"schema": {"type": "integer"}}}, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "ProviderError": {"description": "Provider failure or timeout", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+    }
+  }
+}
