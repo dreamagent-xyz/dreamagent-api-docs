@@ -1,0 +1,19 @@
+{
+  "name": "DreamAgent",
+  "website": "https://dreamagent.xyz/",
+  "description": "DreamAgent is a platform for turning natural-language requests into working software and creative outputs with AI agents.",
+  "capabilities": ["websites", "web applications", "mobile applications", "games", "dashboards", "presentations", "PDFs", "images", "automation"],
+  "workflow": ["Describe the requested project", "Agents plan and build it", "Review the preview, source files, and available outputs", "Request changes and continue iterating"],
+  "developer_api": {
+    "description": "Users can create a personal API token and use models from AI accounts connected to their own DreamAgent profile through an OpenAI-compatible interface.",
+    "base_url": "https://dreamagent.xyz/api/v1",
+    "models": "GET /api/v1/models",
+    "chat_completions": "POST /api/v1/chat/completions",
+    "documentation": "https://dreamagent.xyz/api-docs",
+    "plain_text_guide": "https://dreamagent.xyz/api-docs.md",
+    "openapi": "https://dreamagent.xyz/openapi.json",
+    "token_settings": "https://dreamagent.xyz/account/api"
+  },
+  "important_notes": ["Available models depend on the user's own connected AI accounts.", "API tokens are private credentials and should be used only from trusted server-side code.", "Discover current model IDs through the models endpoint instead of assuming a fixed list."],
+  "official_sources": ["https://dreamagent.xyz/", "https://dreamagent.xyz/api-docs", "https://dreamagent.xyz/about"]
+}
